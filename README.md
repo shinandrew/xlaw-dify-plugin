@@ -1,0 +1,36 @@
+# X-Law Agent (Japanese law) for Dify
+
+Give your Dify apps and agents access to Japanese law through the [X-Law Agent](https://x-law.jp) developer API.
+
+| Tool | What it does | Price per call (JPY, tax included) |
+|---|---|---|
+| Ask about Japanese law | Answers a question with the provisions it relied on (Japanese, English, Chinese, Korean) | 10 |
+| Search Japanese statutes | Articles of current laws and regulations (e-Gov law data) | 5 |
+| Search Japanese court cases | Holdings and summaries from the courts' website | 5 |
+| Search Japanese municipal ordinances | Ordinances and rules (例規) of local governments, optionally by municipality | 20 |
+| Search Japanese patent documents (beta) | Patent gazettes issued roughly 2006-2020 | 30 |
+
+Search results are the original Japanese text. Current prices: `GET https://api.x-law.jp/v1/pricing`.
+
+## Setup
+
+1. Sign in at https://x-law.jp, open the account page (マイページ), turn on two-factor sign-in and create an API key
+   (`xlaw_sk_...`). Add a prepaid balance (チャージ): calls are paid per call, and a call is charged only if it succeeded.
+2. In Dify, install this plugin and paste the key under **X-Law API key**.
+3. Add the tools to an Agent, Chatflow or Workflow.
+
+## Notes
+
+- Results are reference information, **not legal advice**. If you show an answer to your own users, tell them so (the
+  `disclaimer` text in the JSON output can be shown as it is).
+- An answer takes from a few seconds to tens of seconds; searches usually take 1-2 seconds.
+- Limit: 60 calls per key per minute.
+- The patent search returns facts from the gazettes only: no opinion on patentability, validity or infringement.
+
+## Links
+
+- API documentation, prices and terms (Japanese): https://x-law.jp/api.html
+- OpenAPI description: https://x-law.jp/openapi.json
+- MCP server: `https://api.x-law.jp/v1/mcp`
+- Source: https://github.com/shinandrew/xlaw-dify-plugin
+- Contact: info@x-law.jp (X-Law, Inc.)

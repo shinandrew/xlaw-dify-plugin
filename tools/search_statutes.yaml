@@ -1,0 +1,45 @@
+identity:
+  name: search_statutes
+  author: x-law
+  label:
+    en_US: "Search Japanese statutes"
+    ja_JP: "法令を検索する"
+    zh_Hans: "检索日本法令"
+description:
+  human:
+    en_US: "Finds articles of current Japanese laws and regulations. Returns the original Japanese text. 5 yen per call."
+    ja_JP: "現行の法令の条文を検索します（日本語の原文を返します）。1回5円。"
+    zh_Hans: "检索日本现行法令的条文，返回日语原文。每次5日元。"
+  llm: "Find the articles of current Japanese laws and regulations (e-Gov law data) that match a query. Returns the original Japanese text of each article with the law's title and the article number."
+parameters:
+  - name: query
+    type: string
+    required: true
+    form: llm
+    label:
+      en_US: "Query"
+      ja_JP: "検索語"
+      zh_Hans: "查询"
+    human_description:
+      en_US: "What to look for. Japanese works best; English, Chinese and Korean are translated for the search."
+      ja_JP: "検索したい内容（日本語のほか、英語・中国語・韓国語でも検索できます）。"
+      zh_Hans: "检索内容。日语效果最好，也支持英语、中文和韩语。"
+    llm_description: "What the provision should be about, e.g. a legal question or keywords. Japanese works best; English, Chinese and Korean are translated for the search."
+  - name: k
+    type: number
+    required: false
+    form: form
+    label:
+      en_US: "Number of results"
+      ja_JP: "件数"
+      zh_Hans: "结果数量"
+    human_description:
+      en_US: "How many results to return (1-20)."
+      ja_JP: "返す件数（1〜20）。"
+      zh_Hans: "返回的结果数量（1-20）。"
+    default: 5
+    min: 1
+    max: 20
+extra:
+  python:
+    source: tools/search_statutes.py

@@ -1,0 +1,12 @@
+.env
+.env.*
+.git/
+.venv/
+venv/
+__pycache__/
+*.pyc
+.DS_Store
+tests/
+*.difypkg
+LICENSE
+.gitignore

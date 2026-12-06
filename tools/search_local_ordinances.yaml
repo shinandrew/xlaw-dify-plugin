@@ -1,0 +1,58 @@
+identity:
+  name: search_local_ordinances
+  author: x-law
+  label:
+    en_US: "Search Japanese municipal ordinances"
+    ja_JP: "自治体の例規を検索する"
+    zh_Hans: "检索日本地方条例"
+description:
+  human:
+    en_US: "Finds articles of ordinances and rules (例規) of Japanese local governments, optionally limited to chosen municipalities. 20 yen per call."
+    ja_JP: "自治体の例規（条例・規則）の条文を検索します。自治体を指定することもできます。1回20円。"
+    zh_Hans: "检索日本地方自治体的条例和规则条文，可限定自治体。每次20日元。"
+  llm: "Find articles of municipal ordinances and rules (例規) of Japanese local governments that match a query, optionally limited to up to 10 municipalities given by their Japanese names. Returns Japanese text with a link to the municipality's own page."
+parameters:
+  - name: query
+    type: string
+    required: true
+    form: llm
+    label:
+      en_US: "Query"
+      ja_JP: "検索語"
+      zh_Hans: "查询"
+    human_description:
+      en_US: "What to look for. Japanese works best; English, Chinese and Korean are translated for the search."
+      ja_JP: "検索したい内容（日本語のほか、英語・中国語・韓国語でも検索できます）。"
+      zh_Hans: "检索内容。日语效果最好，也支持英语、中文和韩语。"
+    llm_description: "What the ordinance should be about. Japanese works best; English, Chinese and Korean are translated for the search."
+  - name: municipalities
+    type: string
+    required: false
+    form: llm
+    label:
+      en_US: "Municipalities"
+      ja_JP: "自治体"
+      zh_Hans: "自治体"
+    human_description:
+      en_US: "Up to 10 Japanese names separated by commas, e.g. 世田谷区,横浜市. Empty = all."
+      ja_JP: "自治体名をカンマ区切りで10件まで（例：世田谷区,横浜市）。空欄＝すべて。"
+      zh_Hans: "最多10个自治体的日语名称，用逗号分隔（例：世田谷区,横浜市）。留空＝全部。"
+    llm_description: "Optional. Up to 10 municipalities by their Japanese names, separated by commas (e.g. 世田谷区,横浜市). Leave empty to search all municipalities."
+  - name: k
+    type: number
+    required: false
+    form: form
+    label:
+      en_US: "Number of results"
+      ja_JP: "件数"
+      zh_Hans: "结果数量"
+    human_description:
+      en_US: "How many results to return (1-20)."
+      ja_JP: "返す件数（1〜20）。"
+      zh_Hans: "返回的结果数量（1-20）。"
+    default: 5
+    min: 1
+    max: 20
+extra:
+  python:
+    source: tools/search_local_ordinances.py

@@ -1,0 +1,93 @@
+identity:
+  name: ask_japanese_law
+  author: x-law
+  label:
+    en_US: "Ask about Japanese law"
+    ja_JP: "日本の法律について質問する"
+    zh_Hans: "咨询日本法律"
+description:
+  human:
+    en_US: "Answers a question about Japanese law with the provisions it relied on. Reference information, not legal advice. 10 yen per call."
+    ja_JP: "日本の法律についての質問に、根拠条文つきで回答します。参考情報であり、法的助言ではありません。1回10円。"
+    zh_Hans: "回答有关日本法律的问题，并附所依据的条文。仅供参考，不构成法律意见。每次10日元。"
+  llm: "Answer a question about Japanese law with X-Law Agent: it searches current Japanese statutes, court case summaries, official guidelines and municipal ordinances, and answers with the provisions it relied on. The answer is in the language of the question (Japanese, English, Chinese or Korean). Reference information, not legal advice. Takes from a few seconds to tens of seconds."
+parameters:
+  - name: question
+    type: string
+    required: true
+    form: llm
+    label:
+      en_US: "Question"
+      ja_JP: "質問"
+      zh_Hans: "问题"
+    human_description:
+      en_US: "The question, in Japanese, English, Chinese or Korean."
+      ja_JP: "質問（日本語・英語・中国語・韓国語）。"
+      zh_Hans: "问题（日语、英语、中文或韩语）。"
+    llm_description: "The full question about Japanese law, with the facts needed to answer it. Japanese, English, Chinese or Korean."
+  - name: mode
+    type: select
+    required: false
+    form: form
+    label:
+      en_US: "Mode"
+      ja_JP: "モード"
+      zh_Hans: "模式"
+    human_description:
+      en_US: "Deep = slower, more careful reasoning."
+      ja_JP: "じっくり＝時間をかけて慎重に考えます。"
+      zh_Hans: "深度＝更慢、更审慎的推理。"
+    default: "standard"
+    options:
+      - value: "standard"
+        label:
+          en_US: "Standard"
+          ja_JP: "標準"
+          zh_Hans: "标准"
+      - value: "deep"
+        label:
+          en_US: "Deep"
+          ja_JP: "じっくり"
+          zh_Hans: "深度"
+  - name: lang
+    type: select
+    required: false
+    form: form
+    label:
+      en_US: "Answer language"
+      ja_JP: "回答の言語"
+      zh_Hans: "回答语言"
+    human_description:
+      en_US: "Auto = the language of the question."
+      ja_JP: "自動＝質問と同じ言語。"
+      zh_Hans: "自动＝与问题相同的语言。"
+    default: "auto"
+    options:
+      - value: "auto"
+        label:
+          en_US: "Auto"
+          ja_JP: "自動"
+          zh_Hans: "自动"
+      - value: "ja"
+        label:
+          en_US: "Japanese"
+          ja_JP: "日本語"
+          zh_Hans: "日语"
+      - value: "en"
+        label:
+          en_US: "English"
+          ja_JP: "英語"
+          zh_Hans: "英语"
+      - value: "zh"
+        label:
+          en_US: "Chinese"
+          ja_JP: "中国語"
+          zh_Hans: "中文"
+      - value: "ko"
+        label:
+          en_US: "Korean"
+          ja_JP: "韓国語"
+          zh_Hans: "韩语"
+extra:
+  python:
+    source: tools/ask_japanese_law.py

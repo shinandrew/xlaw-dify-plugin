@@ -1,0 +1,45 @@
+identity:
+  name: search_cases
+  author: x-law
+  label:
+    en_US: "Search Japanese court cases"
+    ja_JP: "裁判例を検索する"
+    zh_Hans: "检索日本判例"
+description:
+  human:
+    en_US: "Finds Japanese court decisions (holdings and summaries from the courts' website). Returns Japanese text. 5 yen per call."
+    ja_JP: "裁判例（裁判所ウェブサイトの判示事項・裁判要旨）を検索します。1回5円。"
+    zh_Hans: "检索日本法院判例（法院网站公布的判示事项和裁判要旨），返回日语原文。每次5日元。"
+  llm: "Find Japanese court decisions (holdings and summaries published on the courts' website) that match a query. Returns Japanese text with the case identifier and date."
+parameters:
+  - name: query
+    type: string
+    required: true
+    form: llm
+    label:
+      en_US: "Query"
+      ja_JP: "検索語"
+      zh_Hans: "查询"
+    human_description:
+      en_US: "What to look for. Japanese works best; English, Chinese and Korean are translated for the search."
+      ja_JP: "検索したい内容（日本語のほか、英語・中国語・韓国語でも検索できます）。"
+      zh_Hans: "检索内容。日语效果最好，也支持英语、中文和韩语。"
+    llm_description: "The legal issue or facts to find decisions about. Japanese works best; English, Chinese and Korean are translated for the search."
+  - name: k
+    type: number
+    required: false
+    form: form
+    label:
+      en_US: "Number of results"
+      ja_JP: "件数"
+      zh_Hans: "结果数量"
+    human_description:
+      en_US: "How many results to return (1-20)."
+      ja_JP: "返す件数（1〜20）。"
+      zh_Hans: "返回的结果数量（1-20）。"
+    default: 5
+    min: 1
+    max: 20
+extra:
+  python:
+    source: tools/search_cases.py

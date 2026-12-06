@@ -1,0 +1,71 @@
+identity:
+  name: search_patents
+  author: x-law
+  label:
+    en_US: "Search Japanese patent documents (beta)"
+    ja_JP: "特許文献を検索する（BETA）"
+    zh_Hans: "检索日本专利文献（测试版）"
+description:
+  human:
+    en_US: "Finds Japanese patent gazettes (roughly 2006-2020) related to an invention described in sentences. Facts only, no opinion on patentability. 30 yen per call."
+    ja_JP: "発明の内容に近い特許公報（概ね2006〜2020年発行分）を検索します。公報の記載のみで、特許性等の判断は含みません。1回30円。"
+    zh_Hans: "检索与所述发明相关的日本专利公报（约2006-2020年）。仅提供公报记载的事实，不含专利性判断。每次30日元。"
+  llm: "Find Japanese patent gazettes (published applications and granted patents, issued roughly 2006-2020; later ones are not included yet) related to an invention or a claim described in a few sentences. Returns number, title, abstract and first claim in Japanese, with a link. Facts from the gazettes only: no opinion on patentability, validity or infringement."
+parameters:
+  - name: query
+    type: string
+    required: true
+    form: llm
+    label:
+      en_US: "Invention or claim"
+      ja_JP: "発明の内容・請求項"
+      zh_Hans: "发明内容或权利要求"
+    human_description:
+      en_US: "Describe the invention or paste a claim, in sentences (10 characters or more)."
+      ja_JP: "発明の内容または請求項を文章で入力してください（10文字以上）。"
+      zh_Hans: "用句子描述发明或粘贴权利要求（10个字符以上）。"
+    llm_description: "The invention or the claim, in sentences (10 characters or more). Japanese works best; English, Chinese and Korean are translated for the search."
+  - name: year_from
+    type: number
+    required: false
+    form: llm
+    label:
+      en_US: "From year"
+      ja_JP: "発行年（から）"
+      zh_Hans: "起始年份"
+    human_description:
+      en_US: "Earliest publication year."
+      ja_JP: "公報の発行年の下限。"
+      zh_Hans: "最早公布年份。"
+    llm_description: "Optional. Earliest publication year, e.g. 2010."
+  - name: year_to
+    type: number
+    required: false
+    form: llm
+    label:
+      en_US: "To year"
+      ja_JP: "発行年（まで）"
+      zh_Hans: "截止年份"
+    human_description:
+      en_US: "Latest publication year."
+      ja_JP: "公報の発行年の上限。"
+      zh_Hans: "最晚公布年份。"
+    llm_description: "Optional. Latest publication year, e.g. 2020."
+  - name: k
+    type: number
+    required: false
+    form: form
+    label:
+      en_US: "Number of results"
+      ja_JP: "件数"
+      zh_Hans: "结果数量"
+    human_description:
+      en_US: "How many results to return (1-20)."
+      ja_JP: "返す件数（1〜20）。"
+      zh_Hans: "返回的结果数量（1-20）。"
+    default: 5
+    min: 1
+    max: 20
+extra:
+  python:
+    source: tools/search_patents.py

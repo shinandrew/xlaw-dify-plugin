@@ -1,0 +1,42 @@
+identity:
+  author: x-law
+  name: xlaw
+  label:
+    en_US: X-Law Agent (Japanese law)
+    ja_JP: X-Law Agent（日本の法律）
+    zh_Hans: X-Law Agent（日本法律）
+  description:
+    en_US: Answers about Japanese law with cited provisions, and searches over Japanese statutes, court cases, municipal ordinances and patent gazettes. Reference information, not legal advice.
+    ja_JP: 日本の法律についての根拠条文つきの回答と、法令・判例・自治体の例規・特許公報の検索。参考情報であり、法的助言ではありません。
+    zh_Hans: 附依据条文的日本法律解答，以及日本法令、判例、地方条例和专利公报检索。仅供参考，不构成法律意见。
+  icon: icon.svg
+  tags:
+    - search
+    - business
+    - productivity
+credentials_for_provider:
+  api_key:
+    type: secret-input
+    required: true
+    label:
+      en_US: X-Law API key
+      ja_JP: X-Law APIキー
+      zh_Hans: X-Law API 密钥
+    placeholder:
+      en_US: xlaw_sk_...
+      ja_JP: xlaw_sk_...
+      zh_Hans: xlaw_sk_...
+    help:
+      en_US: Create a key on the account page of x-law.jp. Calls are paid per call from a prepaid balance.
+      ja_JP: x-law.jp のマイページで発行できます。料金は1回ごとにチャージ残高から支払われます。
+      zh_Hans: 在 x-law.jp 的账户页面创建密钥。按次从预付余额中扣费。
+    url: https://x-law.jp/api.html
+tools:
+  - tools/ask_japanese_law.yaml
+  - tools/search_statutes.yaml
+  - tools/search_cases.yaml
+  - tools/search_local_ordinances.yaml
+  - tools/search_patents.yaml
+extra:
+  python:
+    source: provider/xlaw.py
