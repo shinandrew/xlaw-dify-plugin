@@ -17,7 +17,8 @@ secret credential.
 - Questions and queries are processed on X-Law's own servers by X-Law's own model. They are not sent to any external AI
   service and are not used to train models.
 - For billing and abuse prevention X-Law records, per call: the time, the key used, the endpoint, the price and the
-  response time. Calls are charged to the account that owns the key.
+  response time, and the name of the calling software (for this plugin: `xlaw-dify-plugin`, without any
+  information about you or your Dify workspace). Calls are charged to the account that owns the key.
 - Please do not send more personal information than the task needs.
 
 Full policy: https://x-law.jp/privacy.html — API terms: https://x-law.jp/api.html#terms — Contact: info@x-law.jp

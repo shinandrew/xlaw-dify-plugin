@@ -4,7 +4,7 @@ from typing import Any
 import requests
 
 BASE = "https://api.x-law.jp"
-UA = "xlaw-dify-plugin/0.1.0"
+UA = "xlaw-dify-plugin/0.1.1"
 DOCS = "https://x-law.jp/api.html"
 
 

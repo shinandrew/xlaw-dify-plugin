@@ -19,6 +19,12 @@ Search results are the original Japanese text. Current prices: `GET https://api.
 2. In Dify, install this plugin and paste the key under **X-Law API key**.
 3. Add the tools to an Agent, Chatflow or Workflow.
 
+## Template
+
+`templates/japanese-law-qa-chatbot.yml` is a ready-made Chatflow: the user's question goes to **Ask about Japanese
+law** and the answer comes back with its sources and the disclaimer. No LLM node, so no model provider is needed.
+In Dify: Studio → Create → Import App, choose the file, then set your X-Law API key in the plugin.
+
 ## Notes
 
 - Results are reference information, **not legal advice**. If you show an answer to your own users, tell them so (the

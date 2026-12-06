@@ -10,3 +10,4 @@ tests/
 *.difypkg
 LICENSE
 .gitignore
+templates/
