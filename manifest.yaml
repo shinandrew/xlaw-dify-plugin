@@ -1,4 +1,4 @@
-version: 0.1.1
+version: 0.1.2
 type: plugin
 author: x-law
 name: xlaw
@@ -24,6 +24,7 @@ plugins:
     - provider/xlaw.yaml
 meta:
   version: 0.0.1
+  minimum_dify_version: 1.0.0
   arch:
     - amd64
     - arm64
@@ -32,3 +33,9 @@ meta:
     version: '3.12'
     entrypoint: main
 privacy: PRIVACY.md
+repo: https://github.com/shinandrew/xlaw-dify-plugin
+contact: info@x-law.jp
+network:
+  domains:
+    - api.x-law.jp
+    - x-law.jp

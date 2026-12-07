@@ -7,15 +7,15 @@ Give your Dify apps and agents access to Japanese law through the [X-Law Agent](
 | Ask about Japanese law | Answers a question with the provisions it relied on (Japanese, English, Chinese, Korean) | 10 |
 | Search Japanese statutes | Articles of current laws and regulations (e-Gov law data) | 5 |
 | Search Japanese court cases | Holdings and summaries from the courts' website | 5 |
-| Search Japanese municipal ordinances | Ordinances and rules (例規) of local governments, optionally by municipality | 20 |
+| Search Japanese municipal ordinances | Ordinances and rules (reiki) of local governments, optionally by municipality | 20 |
 | Search Japanese patent documents (beta) | Patent gazettes issued roughly 2006-2020 | 30 |
 
 Search results are the original Japanese text. Current prices: `GET https://api.x-law.jp/v1/pricing`.
 
 ## Setup
 
-1. Sign in at https://x-law.jp, open the account page (マイページ), turn on two-factor sign-in and create an API key
-   (`xlaw_sk_...`). Add a prepaid balance (チャージ): calls are paid per call, and a call is charged only if it succeeded.
+1. Sign in at https://x-law.jp, open the account page, turn on two-factor sign-in and create an API key
+   (`xlaw_sk_...`). X-Law bills API use per call from a prepaid balance on x-law.jp, and only for calls that succeeded. This plugin itself handles no payments.
 2. In Dify, install this plugin and paste the key under **X-Law API key**.
 3. Add the tools to an Agent, Chatflow or Workflow.
 
@@ -24,6 +24,11 @@ Search results are the original Japanese text. Current prices: `GET https://api.
 `templates/japanese-law-qa-chatbot.yml` is a ready-made Chatflow: the user's question goes to **Ask about Japanese
 law** and the answer comes back with its sources and the disclaimer. No LLM node, so no model provider is needed.
 In Dify: Studio → Create → Import App, choose the file, then set your X-Law API key in the plugin.
+
+## Connection requirements
+
+The plugin makes outbound HTTPS requests to one host only, `api.x-law.jp` (port 443). No inbound connection, proxy
+or other endpoint is needed. Authentication is the API key, sent as an `Authorization: Bearer` header.
 
 ## Notes
 
