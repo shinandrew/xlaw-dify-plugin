@@ -8,12 +8,10 @@ app:
   use_icon_as_answer_icon: false
 dependencies:
 - current_identifier: null
-  type: github
+  type: marketplace
   value:
-    github_plugin_unique_identifier: x-law/xlaw:0.1.1@1359d34bc1e72bfdbcbfc0ef5d01322a2edcb58548ac6a28233f082cdd0f9735
-    package: xlaw-0.1.1.difypkg
-    repo: shinandrew/xlaw-dify-plugin
-    version: v0.1.1
+    marketplace_plugin_unique_identifier: x-law/xlaw:0.1.2@796e01bce5794609db6535f9ea7b430986e85e04f70445afb0ea6e338c2f1d72
+    version: null
 kind: app
 site:
   chat_color_theme: null
@@ -262,7 +260,7 @@ workflow:
           mode: ''
           question: ''
         plugin_id: x-law/xlaw
-        plugin_unique_identifier: x-law/xlaw:0.1.1@1359d34bc1e72bfdbcbfc0ef5d01322a2edcb58548ac6a28233f082cdd0f9735
+        plugin_unique_identifier: x-law/xlaw:0.1.2@796e01bce5794609db6535f9ea7b430986e85e04f70445afb0ea6e338c2f1d72
         provider_icon: ''
         provider_id: x-law/xlaw/xlaw
         provider_name: x-law/xlaw/xlaw

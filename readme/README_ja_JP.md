@@ -15,7 +15,7 @@ Dify のアプリやエージェントから、[X-Law Agent](https://x-law.jp) �
 ## はじめかた
 
 1. https://x-law.jp にログインし、マイページで二要素認証を設定して、APIキー（`xlaw_sk_...`）を発行します。料金は1回ごとにチャージ残高から支払われ、成功した呼び出しだけが課金されます。はじめてキーを発行すると、お試し用の残高が付きます（金額は[APIの説明ページ](https://x-law.jp/api.html)をご覧ください）。
-2. Dify でこのプラグインをインストールし、**X-Law APIキー** にキーを貼り付けます。
+2. Dify の [Marketplace](https://marketplace.dify.ai/plugin/x-law/xlaw) から **X-Law Agent (Japanese law)** をインストールし（プラグイン → インストール → Marketplace）、**X-Law APIキー** にキーを貼り付けます。
 3. エージェント・チャットフロー・ワークフローにツールを追加します。
 
 ## テンプレート

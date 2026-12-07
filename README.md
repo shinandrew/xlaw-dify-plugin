@@ -16,7 +16,7 @@ Search results are the original Japanese text. Current prices: `GET https://api.
 
 1. Sign in at https://x-law.jp, open the account page, turn on two-factor sign-in and create an API key
    (`xlaw_sk_...`). X-Law bills API use per call from a prepaid balance on x-law.jp, and only for calls that succeeded. This plugin itself handles no payments.
-2. In Dify, install this plugin and paste the key under **X-Law API key**.
+2. In Dify, install **X-Law Agent (Japanese law)** from the [Marketplace](https://marketplace.dify.ai/plugin/x-law/xlaw) (Plugins → Install → Marketplace) and paste the key under **X-Law API key**.
 3. Add the tools to an Agent, Chatflow or Workflow.
 
 ## Template
