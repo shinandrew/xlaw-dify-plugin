@@ -7,9 +7,9 @@ identity:
     zh_Hans: "咨询日本法律"
 description:
   human:
-    en_US: "Answers a question about Japanese law with the provisions it relied on. Reference information, not legal advice. 10 yen per call."
-    ja_JP: "日本の法律についての質問に、根拠条文つきで回答します。参考情報であり、法的助言ではありません。1回10円。"
-    zh_Hans: "回答有关日本法律的问题，并附所依据的条文。仅供参考，不构成法律意见。每次10日元。"
+    en_US: "Answers a question about Japanese law with the provisions it relied on. Reference information, not legal advice. 10 yen per call (3 yen with the small model)."
+    ja_JP: "日本の法律についての質問に、根拠条文つきで回答します。参考情報であり、法的助言ではありません。1回10円（小型モデルは3円）。"
+    zh_Hans: "回答有关日本法律的问题，并附所依据的条文。仅供参考，不构成法律意见。每次10日元（小型模型3日元）。"
   llm: "Answer a question about Japanese law with X-Law Agent: it searches current Japanese statutes, court case summaries, official guidelines and municipal ordinances, and answers with the provisions it relied on. The answer is in the language of the question (Japanese, English, Chinese or Korean). Reference information, not legal advice. Takes from a few seconds to tens of seconds."
 parameters:
   - name: question
@@ -49,6 +49,30 @@ parameters:
           en_US: "Deep"
           ja_JP: "じっくり"
           zh_Hans: "深度"
+  - name: model
+    type: select
+    required: false
+    form: form
+    label:
+      en_US: "Model"
+      ja_JP: "モデル"
+      zh_Hans: "模型"
+    human_description:
+      en_US: "X-Law JP (10 yen) or the small X-Law JP 4B (3 yen, faster, less accurate; Deep mode is not available)."
+      ja_JP: "X-Law JP（10円）または小型の X-Law JP 4B（3円・高速、精度は下がります。じっくりモードは使えません）。"
+      zh_Hans: "X-Law JP（10日元）或小型 X-Law JP 4B（3日元，更快但准确度较低；不支持深度模式）。"
+    default: "xlaw-jp"
+    options:
+      - value: "xlaw-jp"
+        label:
+          en_US: "X-Law JP"
+          ja_JP: "X-Law JP"
+          zh_Hans: "X-Law JP"
+      - value: "xlaw-jp-4b"
+        label:
+          en_US: "X-Law JP 4B (small)"
+          ja_JP: "X-Law JP 4B（小型）"
+          zh_Hans: "X-Law JP 4B（小型）"
   - name: lang
     type: select
     required: false

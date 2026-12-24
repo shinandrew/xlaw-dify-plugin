@@ -4,13 +4,19 @@ Give your Dify apps and agents access to Japanese law through the [X-Law Agent](
 
 | Tool | What it does | Price per call (JPY, tax included) |
 |---|---|---|
-| Ask about Japanese law | Answers a question with the provisions it relied on (Japanese, English, Chinese, Korean) | 10 |
+| Ask about Japanese law | Answers a question with the provisions it relied on (Japanese, English, Chinese, Korean) | 10 (3 with the small X-Law JP 4B model) |
 | Search Japanese statutes | Articles of current laws and regulations (e-Gov law data) | 5 |
 | Search Japanese court cases | Holdings and summaries from the courts' website | 5 |
 | Search Japanese municipal ordinances | Ordinances and rules (reiki) of local governments, optionally by municipality | 20 |
 | Search Japanese patent documents (beta) | Patent gazettes issued roughly 2006-2020 | 30 |
 
 Search results are the original Japanese text. Current prices: `GET https://api.x-law.jp/v1/pricing`.
+
+The question tool can use X-Law JP (default) or X-Law JP 4B, a small open model (Apache 2.0,
+[weights on Hugging Face](https://huggingface.co/X-LawJapan/xlaw-jp-4b)) that is faster and cheaper but less accurate.
+To run X-Law JP 4B yourself, add it to Dify with the Ollama model provider
+(`ollama pull hf.co/X-LawJapan/xlaw-jp-4b-GGUF:Q4_K_M`); it answers best when the statute search tools supply the relevant
+articles.
 
 ## Setup
 

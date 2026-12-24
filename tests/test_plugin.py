@@ -68,7 +68,9 @@ for bad in ({"api_key": "xlaw_sk_bad"}, {"api_key": ""}):
         ok(True, f"bad key rejected: {str(e)[:50]}")
 
 CASES = [("ask_japanese_law", {"question": "敷金は返ってきますか", "mode": "deep", "lang": "auto"}, "/v1/answer",
-          {"question": "敷金は返ってきますか", "mode": "deep", "lang": ""}, "敷金は返還されます。"),
+          {"question": "敷金は返ってきますか", "mode": "deep", "lang": "", "model": "xlaw-jp"}, "敷金は返還されます。"),
+         ("ask_japanese_law", {"question": "敷金は返ってきますか", "model": "xlaw-jp-4b", "lang": "en"}, "/v1/answer",
+          {"question": "敷金は返ってきますか", "mode": "standard", "lang": "en", "model": "xlaw-jp-4b"}, "敷金は返還されます。"),
          ("search_statutes", {"query": "敷金", "k": 3}, "/v1/search/statutes", {"query": "敷金", "k": 3}, "【民法 第622_2条】"),
          ("search_cases", {"query": "敷金"}, "/v1/search/cases", {"query": "敷金", "k": 5}, "出典：裁判所"),
          ("search_local_ordinances", {"query": "ポイ捨て", "municipalities": "世田谷区、横浜市, ", "k": "50"}, "/v1/reiki/search",
