@@ -10,7 +10,7 @@ dependencies:
 - current_identifier: null
   type: marketplace
   value:
-    marketplace_plugin_unique_identifier: x-law/xlaw:0.1.2@796e01bce5794609db6535f9ea7b430986e85e04f70445afb0ea6e338c2f1d72
+    marketplace_plugin_unique_identifier: x-law/xlaw:0.1.3@fc3b02cc777eca7ae938e5e72fa0bfae02ef0c7dceb6c5633408da16c67b87ae
     version: null
 kind: app
 site:
@@ -260,7 +260,7 @@ workflow:
           mode: ''
           question: ''
         plugin_id: x-law/xlaw
-        plugin_unique_identifier: x-law/xlaw:0.1.2@796e01bce5794609db6535f9ea7b430986e85e04f70445afb0ea6e338c2f1d72
+        plugin_unique_identifier: x-law/xlaw:0.1.3@fc3b02cc777eca7ae938e5e72fa0bfae02ef0c7dceb6c5633408da16c67b87ae
         provider_icon: ''
         provider_id: x-law/xlaw/xlaw
         provider_name: x-law/xlaw/xlaw
